@@ -30,6 +30,7 @@ async function create(){
     // salt is included in fragment so the server never receives the key material.
     const url=`${location.origin}${location.pathname}#id=${id}&key=${toB64(master)}&salt=${toB64(salt)}`;
     $('shareUrl').value=url;$('created').classList.remove('hidden');
+    
     $('message').value='';
   }catch(e){alert(e.message||'Something went wrong.');}
   finally{$('createBtn').disabled=false;}
@@ -92,3 +93,20 @@ const timer=setInterval(()=>{seconds--;if(seconds<=0){clearInterval(timer);locat
 
 const brandMark=document.querySelector('.brand-mark');
 [brandMark,brandMark&&brandMark.nextElementSibling].forEach(el=>{if(!el)return;el.style.cursor='pointer';el.title='VanishText home';el.addEventListener('click',()=>{location.href='https://vanishtext.vercel.app/';});});
+
+function showShare(url){
+const old=$('shareOptions');if(old)old.remove();
+const text='I sent you a one-time secret on VanishText. Open it once: '+url;
+const box=document.createElement('div');box.id='shareOptions';
+box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;margin-top:12px';
+const make=(label,fn)=>{const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.style.cssText='width:auto;flex:1 1 30%;padding:10px 8px';b.onclick=fn;box.appendChild(b);return b;};
+const open=u=>window.open(u,'_blank','noopener');
+make('WhatsApp',()=>open('https://wa.me/?text='+encodeURIComponent(text)));
+make('X',()=>open('https://twitter.com/intent/tweet?text='+encodeURIComponent(text)));
+make('Facebook',()=>open('https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(url)+'&quote='+encodeURIComponent(text)));
+make('Share…',async()=>{if(navigator.share){try{await navigator.share({title:'VanishText',text,url});}catch(e){}}else{await navigator.clipboard.writeText(text);alert('Share text copied.');}});
+make('Instagram (copy link)',async e=>{await navigator.clipboard.writeText(url);e.target.textContent='Copied for Instagram';});
+$('created').appendChild(box);
+}
+let sharedFor='';
+setInterval(()=>{const u=$('shareUrl').value;if(u&&u!==sharedFor&&!$('created').classList.contains('hidden')){sharedFor=u;showShare(u);}},500);
