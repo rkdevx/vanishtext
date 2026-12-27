@@ -7,19 +7,19 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main class="shell">
-    <header><div class="brand-mark">V</div><span>VanishText</span><span class="tag">PRIVATE BY DESIGN</span></header>
-    <section class="hero"><p class="eyebrow">ONE-TIME SECRET SHARING</p><h1>Your secrets.<br><em>One link. One view.</em></h1><p class="sub">Write a message, create an encrypted link, and let it disappear after one successful view or when its timer runs out.</p></section>
-    <section class="panel" id="composePanel">
-      <label for="message">Your secret message</label><textarea id="message" maxlength="10000" placeholder="Write something private..."></textarea>
-      <div class="controls"><label for="expiry">Expires after</label><select id="expiry"><option value="3600">1 hour</option><option value="86400" selected>24 hours</option><option value="604800">7 days</option></select></div>
-      <button id="createBtn">Create secret link <span>↗</span></button>
-      <p class="hint">No account. No plaintext stored on our server.</p>
-      <div id="created" class="result hidden"><label for="shareUrl">Your one-time link</label><input id="shareUrl" readonly><button class="secondary" id="copyBtn">Copy link</button><p class="hint">Keep this link private. Anyone who has it can read the message once.</p></div>
-    </section>
-    <section class="panel hidden" id="readPanel"><p class="eyebrow">ENCRYPTED MESSAGE</p><div id="readStatus" class="status">Someone sent you a one-time secret. It is only claimed when you click the button below — opening this link alone does not use it up.</div><button id="openBtn">Open Secret</button><pre id="secretText" class="secret-text hidden"></pre></section>
-    <footer>VanishText is an early prototype. Do not use it for high-risk secrets until independently security-audited.</footer>
-  </main>
-  <script src="app.js"></script>
+<main class="shell">
+  <header><div class="brand-mark">V</div><span>VanishText</span><span class="tag">PRIVATE BY DESIGN</span></header>
+  <section class="hero"><p class="eyebrow">ONE-TIME SECRET SHARING</p><h1>Your secrets.<br><em>One link. One view.</em></h1><p>Share a password, note or private message. The encryption key stays in the link fragment, and the message disappears after it is read.</p></section>
+  <section class="panel" id="composePanel">
+    <label for="message">Your secret message</label><textarea id="message" maxlength="10000" placeholder="Write something only one person should read…"></textarea>
+    <div class="controls"><label for="expiry">Expires after</label><select id="expiry"><option value="3600">1 hour</option><option value="86400" selected>24 hours</option><option value="604800">7 days</option></select><span id="count">0 / 10,000</span></div>
+    <button id="createBtn">Create secret link <span>↗</span></button>
+    <p class="hint">No account. No plaintext stored on our server.</p>
+    <div id="created" class="result hidden"><label for="shareUrl">Your one-time link</label><input id="shareUrl" readonly><button id="copyBtn" class="secondary">Copy link</button><p>Anyone with this link can read it once. Send it through a trusted channel.</p></div>
+  </section>
+  <section class="panel hidden" id="readPanel"><p class="eyebrow">ENCRYPTED MESSAGE</p><div id="readStatus"></div><button id="revealBtn">Reveal message</button><pre id="revealed" class="hidden"></pre></section>
+  <footer>VanishText is an early prototype. Do not use it for high-risk secrets until independently security-reviewed.<br>By Radhakrishan · <a href="https://github.com/rkdevx">GitHub</a> · <a href="https://x.com/rkdevx">X</a></footer>
+</main>
+<script src="app.js"></script>
 </body>
 </html>
