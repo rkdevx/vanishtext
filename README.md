@@ -1,6 +1,8 @@
 # VanishText — prototype 0.1
 
 Author: Radhakrishan
+- GitHub: [@rkdevx](https://github.com/rkdevx)
+- X: [@rkdevx](https://x.com/rkdevx)
 
 A small self-hostable prototype for one-time encrypted text sharing. It uses browser Web Crypto (HKDF + AES-256-GCM + HMAC) and Redis for atomic one-time claims.
 
