@@ -69,3 +69,8 @@ $('openBtn').addEventListener('click',revealSecret);
 $('createBtn').addEventListener('click',create);
 $('copyBtn').addEventListener('click',async()=>{await navigator.clipboard.writeText($('shareUrl').value);$('copyBtn').textContent='Copied!';});
 showOpenButton();
+
+const messageBox=$('message'),counter=$('count');
+function updateCount(){counter.textContent=messageBox.value.length.toLocaleString('en-IN')+' / 10,000';}
+messageBox.addEventListener('input',updateCount);
+updateCount();
