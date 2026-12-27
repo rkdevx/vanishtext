@@ -56,6 +56,7 @@ async function revealSecret(){
     $('secretText').classList.remove('hidden');status.textContent='This message has been claimed. It will not be available again.';
     // Remove key material from the visible address bar after successful claim.
     history.replaceState(null,'',location.pathname);
+    afterClaim();
   }catch(e){status.textContent=e.message||'Secret unavailable.';}
 }
 function showOpenButton(){
@@ -74,3 +75,17 @@ const messageBox=$('message'),counter=$('count');
 function updateCount(){counter.textContent=messageBox.value.length.toLocaleString('en-IN')+' / 10,000';}
 messageBox.addEventListener('input',updateCount);
 updateCount();
+
+function afterClaim(){
+const home='https://vanishtext.vercel.app/';
+const btn=document.createElement('button');
+btn.textContent='Create your own secret';
+btn.onclick=()=>{location.href=home;};
+$('secretText').after(btn);
+const note=document.createElement('p');
+note.className='hint';
+let seconds=15;
+note.textContent='Redirecting to VanishText home in '+seconds+' seconds…';
+btn.after(note);
+const timer=setInterval(()=>{seconds--;if(seconds<=0){clearInterval(timer);location.href=home;}else{note.textContent='Redirecting to VanishText home in '+seconds+' seconds…';}},1000);
+}
