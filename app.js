@@ -89,3 +89,6 @@ note.textContent='Redirecting to VanishText home in '+seconds+' seconds…';
 btn.after(note);
 const timer=setInterval(()=>{seconds--;if(seconds<=0){clearInterval(timer);location.href=home;}else{note.textContent='Redirecting to VanishText home in '+seconds+' seconds…';}},1000);
 }
+
+const brandMark=document.querySelector('.brand-mark');
+[brandMark,brandMark&&brandMark.nextElementSibling].forEach(el=>{if(!el)return;el.style.cursor='pointer';el.title='VanishText home';el.addEventListener('click',()=>{location.href='https://vanishtext.vercel.app/';});});
