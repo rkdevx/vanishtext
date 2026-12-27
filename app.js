@@ -135,3 +135,5 @@ make('copy','Copy link',async e=>{await navigator.clipboard.writeText(url);e.cur
 const copyBtn=$('copyBtn');copyBtn.innerHTML=ICONS.copy;copyBtn.title='Copy link';copyBtn.setAttribute('aria-label','Copy link');copyBtn.style.cssText='width:52px;height:52px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:14px;vertical-align:middle;margin-left:8px';
 $('created').appendChild(box);
 }
+let claimedRedirect=false;
+setInterval(()=>{const s=$('readStatus');if(!s||claimedRedirect)return;const t=s.textContent||'';if(/already|expired|unavailable|not found/i.test(t)&&!/incomplete|decrypt|invalid|damaged/i.test(t)){claimedRedirect=true;let seconds=5;const show=()=>{s.textContent='Already claimed. Redirecting to VanishText home in '+seconds+' seconds…';};show();const timer=setInterval(()=>{seconds--;if(seconds<=0){clearInterval(timer);location.href='https://vanishtext.vercel.app/';}else show();},1000);}},300);
